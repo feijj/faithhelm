@@ -1,0 +1,172 @@
+{
+  "team_protocol": "claude-code-v1",
+  "objective": "Make the audit import accept ISO dates and slash dates without changing normalized output.",
+  "original_request": "<Copy the user's exact words here>",
+  "orchestrator": "cos",
+  "scope_lock": "Change only the date parser, its local regression fixtures, and work receipts. Use an isolated store and synthetic inputs. External writes and deployment are outside scope.",
+  "context": [
+    {
+      "source": "current_user_request",
+      "status": "confirmed",
+      "access": "available"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "W1",
+      "goal": "Accept slash dates at the importer boundary and preserve ISO output.",
+      "ownership": [
+        "import_dates.py",
+        "tests/test_import_dates.py",
+        "evidence/"
+      ],
+      "deliverables": [
+        "Parser change",
+        "Targeted regression",
+        "Work receipt and CLI transcripts"
+      ],
+      "role": "execution_worker",
+      "acceptance": [
+        "The real CLI accepts an unambiguous slash date, preserves ISO output, and rejects invalid calendar dates without writing rows."
+      ],
+      "required_level": "FUNCTIONALLY_VERIFIED",
+      "brief_plan": {
+        "use": "An auditor imports legacy exports with the same CLI and downstream ISO date column.",
+        "worker_profile": {
+          "capabilities": [
+            {
+              "requirement": "Trace CSV parsing and compatibility through Python and the CLI",
+              "check": "Trace a fixture through parsing and compare both formats' normalized outputs."
+            }
+          ],
+          "skill_discovery": [
+            {
+              "name": "Real entry-point verification",
+              "lookup": "Inspect available project or Fei verification skills and read the actual matching entry.",
+              "use": "Record a reproducible failing invocation and confirm the corrected and legacy paths."
+            }
+          ],
+          "working_stance": [
+            "Challenge unlabeled examples using original sources. Preserve contradictory records and flag missing ordering evidence before accepting another format."
+          ],
+          "frameworks": [
+            {
+              "name": "Input compatibility matrix",
+              "use": "Check governed slash input, ISO input, invalid calendar dates, and ambiguous unversioned input against the same output contract."
+            }
+          ],
+          "decision_boundaries": [
+            {
+              "delegated": "Choose the local parser implementation and synthetic fixtures within the stated interface.",
+              "escalate": "Ask COS if the ordering source conflicts, caller behavior changes, or an additional locale is needed."
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "status": "fact",
+            "source": "FORMAT.md#date-column at the project checkout",
+            "claim": "The canonical output field is yyyy-mm-dd."
+          },
+          {
+            "status": "hypothesis",
+            "source": "python3 import_dates.py tests/fixtures/legacy.csv",
+            "claim": "The input parser is the only boundary that rejects slash dates."
+          }
+        ],
+        "rationale": [
+          "Normalize at the existing parser boundary so output consumers keep one format.",
+          "Use month/day/year only where confirmed by the input specification. Escalate conflicting source evidence before broadening the grammar."
+        ],
+        "inputs": [
+          {
+            "ref": "import_dates.py and FORMAT.md",
+            "interface": "CLI takes the CSV path, writes normalized rows to stdout, and uses nonzero exit on rejected input."
+          },
+          {
+            "ref": "tests/fixtures/legacy.csv",
+            "interface": "Synthetic row starts with 01/31/2024 and is safe for local tests."
+          }
+        ],
+        "dependencies": [],
+        "tools": [
+          "Local Python CLI and unittest in the authorized checkout"
+        ],
+        "skills": [
+          {
+            "name": "fei-verification",
+            "path": ".claude/skills/fei-verification/SKILL.md",
+            "use": "Capture the real import command and output before and after the change."
+          }
+        ],
+        "method": [
+          "Capture the failing real CLI case and the existing ISO baseline before editing.",
+          "Trace parsing and normalization. Change the parser at the documented boundary.",
+          "Run both inputs through the real entry point and compare normalized output. Probe invalid dates and record exit status and output."
+        ],
+        "edge_cases": [
+          "Reject 02/30/2024 with no emitted data rows.",
+          "If a source defines ambiguous slash ordering, preserve existing behavior and ask COS to settle the interface."
+        ],
+        "outputs": [
+          {
+            "artifact": "import_dates.py",
+            "contents": "Localized parsing compatibility"
+          },
+          {
+            "artifact": "tests/test_import_dates.py",
+            "contents": "Positive, negative, and legacy input regressions"
+          },
+          {
+            "artifact": "evidence/date-import-cli.log",
+            "contents": "Commands, stdout, stderr, exit codes, and pre/post observations"
+          },
+          {
+            "artifact": "evidence/date-import-work-receipt.md",
+            "contents": "Artifact paths, decisions, coverage, and remaining gaps"
+          }
+        ],
+        "checks": [
+          {
+            "command": "python3 import_dates.py tests/fixtures/legacy.csv",
+            "expected": "Exit 0, date normalized to 2024-01-31",
+            "evidence": "evidence/date-import-cli.log"
+          },
+          {
+            "command": "python3 -m unittest discover -s tests -p test_import_dates.py",
+            "expected": "Existing ISO and invalid-date controls pass",
+            "evidence": "evidence/date-import-cli.log"
+          }
+        ],
+        "stop_when": [
+          "The owned files and receipt exist, and the real entry point and regressions have been run."
+        ],
+        "escalate_when": [
+          "The source contradicts the agreed slash date ordering, or a fix requires edits beyond the owned paths."
+        ],
+        "report": [
+          "Send a room observation with the reproduced failure and evidence path.",
+          "Return actual file paths, exact commands, expected versus observed behavior, reasons for choices, and any uncovered case."
+        ]
+      }
+    }
+  ],
+  "acceptance_criteria": [
+    "Independently drive the real CLI with both valid formats and an invalid date using synthetic data.",
+    "Verify artifact and evidence paths against the frozen contract before closure."
+  ],
+  "tools": [
+    "local-files",
+    "shell",
+    "Claude Code CLI"
+  ],
+  "risks": [
+    "The legacy export may use a different slash date ordering."
+  ],
+  "approval_gates": [],
+  "orchestrator_session_id": "<actual Claude Code COS session UUID>",
+  "model_selection": {
+    "orchestrator": "<exact observed Opus model ID>",
+    "worker": "<exact observed Sonnet model ID>"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "provenance": [
+    {
+      "ref": "examples/reconciliation/receipts.csv",
+      "sha256": "901af6fbf58b3816f8d09335f94547b701d5993767632b89ae8a9ad01535153e",
+      "selection": "All three synthetic receipts, grouped by region, in USD."
+    }
+  ],
+  "group_columns": ["region"],
+  "measure": "net_amount",
+  "unit": "USD",
+  "scale": 2,
+  "rows": [
+    {"row_id": "R1", "key": ["North"], "amount": "19.99"},
+    {"row_id": "R2", "key": ["North"], "amount": "0.01"},
+    {"row_id": "R3", "key": ["South"], "amount": "-4.50"}
+  ]
+}

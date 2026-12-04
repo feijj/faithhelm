@@ -1,0 +1,24 @@
+{
+  "plan_id": "<dispatch-plan plan_id>",
+  "actor": "<actual native member address>",
+  "native_id": "<native thread or run ID>",
+  "native_source": "<absolute parent rollout JSONL path:line for the native spawn call>",
+  "invocation": {
+    "agent_type": "worker",
+    "fork_turns": "none",
+    "model": "<concrete invocation.model from the current dispatch plan>",
+    "reasoning_effort": "high"
+  },
+  "selection": {
+    "model": "<concrete model observed in the child turn>",
+    "source": "<absolute child rollout JSONL path:line for first own turn context>"
+  },
+  "orchestrator_selection": {
+    "model": "<concrete model observed in the root turn>",
+    "source": "<absolute root rollout JSONL path:line for the spawn turn context>"
+  },
+  "configuration": {
+    "model": "<concrete configured model if available>",
+    "source": "<optional desired configuration locator>"
+  }
+}

@@ -1,0 +1,3 @@
+/examples/reconciliation/* text eol=lf
+/harness/tools/qualified_*.py text eol=lf
+/harness/tools/trust_checks.py text eol=lf

@@ -1,0 +1,15 @@
+# Codex capabilities and FaithHelm boundaries
+
+| Layer | Use and evidence |
+| --- | --- |
+| Project instructions | New chats load applicable global and project instructions. The Fei entrypoint finds the runtime and the project instructions define domain constraints. Inspect actual prompt input during discovery checks. [Instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
+| Skills | Install Fei skills in an actual discovery location or use a project instruction to read the distribution copy. Track structural discovery and observed trigger behavior independently. [Skill discovery](https://learn.chatgpt.com/docs/build-skills) |
+| Subagents | Route through the currently exposed native tool. Use the live invocation, native identity, and model metadata as distinct evidence fields. See [Fei model protocol](COS_MODEL.md). [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) |
+| Native peer delivery | When available, use the live tool to address another native agent. The Fei room keeps a durable local record. A local room entry alone proves ledger state. See [Fei task room](TEAM_ROOM.md). |
+| Role permissions | Work package and role instructions constrain behavior. Actual tools, sandbox, and approval permissions depend on the runtime. Use a read-only environment when technical enforcement is needed. [Subagent permissions](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls) |
+| Files, tests, and worktrees | Give writers distinct ownership and preserve exact paths, revisions, and original outputs. Worktrees may share Git metadata. Hand off uncommitted artifacts explicitly. [Worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) |
+| MCP | Check which tools the current chat can actually call. Use scoped source access and record missing access with its effect on acceptance. A local configuration entry provides no external account access by itself. [MCP](https://learn.chatgpt.com/docs/customization/overview#mcp) |
+| Goals | When the user requests an ongoing objective and the current client offers Goals, give it an observable finish condition. Keep the Fei contract, ledger, and acceptance in the parent chat. [Follow a goal](https://learn.chatgpt.com/docs/use-cases/follow-goals) |
+| Automations and cloud | Availability and execution depend on the authorized client, account, and environment. Check permissions, source access, run receipts, and artifact recovery in the target environment before expanding work. Track a current job in its chat. [Scheduled tasks](https://learn.chatgpt.com/docs/automations) · [Environments](https://learn.chatgpt.com/docs/environments/modes) |
+
+Local state transitions protect the recorded contract, collection, review, and file versions. Their evidence boundaries differ from product discovery, native agent identity, model selection, and domain behavior. Preserve actual native and execution receipts and grade each with the matching coverage.

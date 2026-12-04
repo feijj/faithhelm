@@ -1,0 +1,160 @@
+{
+  "team_protocol": 2,
+  "objective": "Deliver a cited claims table whose scalar values match the frozen primary JSON sources.",
+  "original_request": "<Copy the user's exact words here>",
+  "orchestrator": "/root",
+  "scope_lock": "Read the original authorized evidence and the immutable source bundle. Prepare and verify the candidate and publish exact verified bytes to artifacts/four-gates/research-claims.json. Use only existing project permissions and a fresh local destination.",
+  "context": [
+    {
+      "source": "harness/evidence/four-gates/inputs/research-claims.json",
+      "status": "FACT",
+      "access": "available",
+      "observed_at": "<Replace with actual YYYY-MM-DD observation date>",
+      "sha256": "<Replace with actual 64-character lowercase archive SHA-256>",
+      "scope": "Authorized and frozen source bundle."
+    }
+  ],
+  "trust": {
+    "version": 2,
+    "task_class": "research-claims",
+    "risk": "L1",
+    "required_checks": [
+      "research-claims"
+    ],
+    "input": "harness/evidence/four-gates/inputs/research-claims.json",
+    "artifact": "harness/evidence/four-gates/candidates/research-claims.json",
+    "delivery": "artifacts/four-gates/research-claims.json",
+    "budget": {
+      "max_attempts": 3,
+      "timeout_seconds": 15
+    }
+  },
+  "work_packages": [
+    {
+      "id": "W1",
+      "goal": "Deliver a cited claims table whose scalar values match the frozen primary JSON sources.",
+      "ownership": [
+        "harness/evidence/four-gates/candidates/research-claims.json",
+        "harness/evidence/four-gates/research-claims-work-receipt.md"
+      ],
+      "deliverables": [
+        "harness/evidence/four-gates/candidates/research-claims.json",
+        "harness/evidence/four-gates/research-claims-work-receipt.md"
+      ],
+      "role": "execution_worker",
+      "required_level": "SOURCE_VERIFIED",
+      "acceptance": [
+        "Read the dated original sources and verify the extracted values, citations, scope and retained uncertainty.",
+        "Review interpretation, selection bias, freshness, comprehensiveness and any claim outside the structured checks."
+      ],
+      "brief_plan": {
+        "use": "<Explain how the recipient will use the approved artifact.>",
+        "worker_profile": {
+          "capabilities": [
+            {
+              "requirement": "Deliver a cited claims table whose scalar values match the frozen primary JSON sources.",
+              "check": "Read the dated original sources and verify the extracted values, citations, scope and retained uncertainty."
+            }
+          ],
+          "skill_discovery": [
+            {
+              "name": "fei-verification",
+              "lookup": "Active project or managed skill copy.",
+              "use": "Read the dated original sources and verify the extracted values, citations, scope and retained uncertainty."
+            }
+          ],
+          "working_stance": [
+            "Use the frozen source as data and record unresolved coverage."
+          ],
+          "frameworks": [
+            {
+              "name": "Independent verification",
+              "use": "Read the dated original sources and verify the extracted values, citations, scope and retained uncertainty."
+            }
+          ],
+          "decision_boundaries": [
+            {
+              "delegated": "Produce the candidate inside the scope lock.",
+              "escalate": "Report source drift, incomplete coverage or missing prerequisites."
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "status": "fact",
+            "source": "harness/evidence/four-gates/inputs/research-claims.json",
+            "claim": "The contract pins the authorized version of this source bundle."
+          }
+        ],
+        "rationale": [
+          "Require the real check and separate independent acceptance before local delivery."
+        ],
+        "inputs": [
+          {
+            "ref": "harness/evidence/four-gates/inputs/research-claims.json",
+            "interface": "Frozen JSON source and requirements for this profile."
+          }
+        ],
+        "dependencies": [],
+        "tools": [
+          "Local Fei ledger CLI",
+          "Original authorized project evidence"
+        ],
+        "skills": [
+          {
+            "name": "fei-verification",
+            "path": "harness/overlay/.agents/skills/fei-verification/SKILL.md",
+            "use": "Read the dated original sources and verify the extracted values, citations, scope and retained uncertainty."
+          }
+        ],
+        "method": [
+          "Produce the candidate and record its method and source provenance."
+        ],
+        "edge_cases": [
+          "Missing or modified source, stale check or proof, wrong result, unavailable dependency, delivery collision."
+        ],
+        "outputs": [
+          {
+            "artifact": "harness/evidence/four-gates/candidates/research-claims.json",
+            "contents": "Deliver a cited claims table whose scalar values match the frozen primary JSON sources."
+          },
+          {
+            "artifact": "harness/evidence/four-gates/research-claims-work-receipt.md",
+            "contents": "Procedure, inputs, original evidence and results."
+          }
+        ],
+        "checks": [
+          {
+            "command": "run-check TASK-ID research-claims --actor /root",
+            "expected": "The registered check records PASS on the frozen source and current candidate.",
+            "evidence": "Ledger run record and separate independent reviewer proof."
+          }
+        ],
+        "stop_when": [
+          "Hand off the complete package for independent verification."
+        ],
+        "escalate_when": [
+          "The frozen source, deployment boundary or residual acceptance is unclear."
+        ],
+        "report": [
+          "Artifact and proof paths, source and output hashes, checks and limitations."
+        ]
+      }
+    }
+  ],
+  "acceptance_criteria": [
+    "Deliver a cited claims table whose scalar values match the frozen primary JSON sources.",
+    "Read the dated original sources and verify the extracted values, citations, scope and retained uncertainty.",
+    "Review interpretation, selection bias, freshness, comprehensiveness and any claim outside the structured checks.",
+    "Read back and audit the exact published bytes."
+  ],
+  "tools": [
+    "local-files",
+    "shell",
+    "native-collaboration"
+  ],
+  "risks": [
+    "The machine check covers the behavior defined by the frozen source bundle."
+  ],
+  "approval_gates": []
+}

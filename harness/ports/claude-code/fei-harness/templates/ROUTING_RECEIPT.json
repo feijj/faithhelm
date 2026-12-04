@@ -1,0 +1,7 @@
+{
+  "plan_id": "<plan_id from dispatch-plan for this package and attempt>",
+  "actor": "<declared worker or verifier room name>",
+  "native_id": "<actual worker or verifier Claude Code session UUID>",
+  "orchestrator_evidence": "<absolute path to COS model observation JSON>",
+  "execution_evidence": "<absolute path to worker or verifier model observation JSON>"
+}

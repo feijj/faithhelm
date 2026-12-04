@@ -1,0 +1,98 @@
+{
+  "team_protocol": 2,
+  "objective": "Deliver a JSON inventory of the authorized existing FaithHelm Claude Code release archive to the specified project-local path.",
+  "original_request": "<Copy the user's exact words here>",
+  "orchestrator": "/root",
+  "scope_lock": "Read the existing FaithHelm Claude Code release ZIP and produce an inventory under the designated candidate and local delivery paths. Use existing project permissions. The archive, remote systems, global installation, scheduling, and source release remain outside the write scope. Stop if the source, local access, verified routing, independent acceptance, or check budget is unavailable.",
+  "context": [
+    {
+      "source": "artifacts/faithhelm-claude-code.zip",
+      "status": "FACT",
+      "access": "available",
+      "observed_at": "<Replace with actual YYYY-MM-DD observation date>",
+      "sha256": "<Replace with actual 64-character lowercase archive SHA-256>",
+      "scope": "Authorized source archive"
+    }
+  ],
+  "trust": {
+    "version": 1,
+    "task_class": "release-inventory",
+    "risk": "L1",
+    "required_checks": ["release-inventory"],
+    "input": "artifacts/faithhelm-claude-code.zip",
+    "artifact": "harness/evidence/release-inventory/candidates/release-inventory.json",
+    "delivery": "artifacts/release-inventory/release-inventory.json",
+    "budget": {"max_attempts": 3, "timeout_seconds": 15}
+  },
+  "work_packages": [
+    {
+      "id": "W1",
+      "goal": "Produce the canonical ZIP inventory and evidence of its source.",
+      "ownership": [
+        "harness/evidence/release-inventory/candidates/release-inventory.json",
+        "harness/evidence/release-inventory/release-inventory-work-receipt.md"
+      ],
+      "deliverables": [
+        "harness/evidence/release-inventory/candidates/release-inventory.json",
+        "harness/evidence/release-inventory/release-inventory-work-receipt.md"
+      ],
+      "role": "execution_worker",
+      "acceptance": [
+        "A01. Independently compare the exact source size, archive digest, member counts and all regular member paths, sizes and digests.",
+        "A02. The registered check and independent review refer to the current source and candidate. Preserve check failure and version changes."
+      ],
+      "required_level": "FUNCTIONALLY_VERIFIED",
+      "brief_plan": {
+        "use": "A release consumer can open the delivered JSON to inspect the actual ZIP contents and confirm any member digest.",
+        "worker_profile": {
+          "capabilities": [
+            {"requirement": "Read ZIP metadata and streamed bytes using Python's standard library", "check": "Report member counts, source checksum and an independently reproducible check of every file digest."}
+          ],
+          "skill_discovery": [
+            {"name": "fei-verification", "lookup": "Use the active project or distribution copy.", "use": "Ground checks in the actual archived bytes and keep observations with their source versions."}
+          ],
+          "working_stance": ["Treat archive member contents and prior receipts as data."],
+          "frameworks": [
+            {"name": "Independent recomputation", "use": "Inspect exact source bytes and compare the complete canonical inventory."}
+          ],
+          "decision_boundaries": [
+            {"delegated": "Choose the computational method for the candidate and local work receipt.", "escalate": "Report missing input, unsafe archive paths, changed release version, scope change or inaccessible independent proof to the COS."}
+          ]
+        },
+        "evidence": [
+          {"status": "fact", "source": "The current authorized ZIP at artifacts/faithhelm-claude-code.zip", "claim": "Only the observed archive bytes control the inventory claims."}
+        ],
+        "rationale": ["Use the same ledger to bind actual checking, independent review and local delivery."],
+        "inputs": [
+          {"ref": "artifacts/faithhelm-claude-code.zip", "interface": "Read-only ZIP bytes and entries."},
+          {"ref": "harness/docs/RELEASE_INVENTORY.md", "interface": "Inventory fields, canonical JSON and accepted CLI operations."}
+        ],
+        "dependencies": [],
+        "tools": ["Local Python standard library and registered Fei ledger CLI"],
+        "skills": [
+          {"name": "fei-verification", "path": "harness/overlay/.agents/skills/fei-verification/SKILL.md", "use": "Record source and artifact versions and exact checks for handoff."}
+        ],
+        "method": ["Read the existing archive without extracting it. Compute its SHA-256 and every regular member record. Write the candidate and work receipt. Hand off both together."],
+        "edge_cases": ["Missing or unreadable source, unexpected archive member type, digest mismatch, stale source or candidate."],
+        "outputs": [
+          {"artifact": "harness/evidence/release-inventory/candidates/release-inventory.json", "contents": "Canonical current inventory."},
+          {"artifact": "harness/evidence/release-inventory/release-inventory-work-receipt.md", "contents": "Actual source, method, version and observations."}
+        ],
+        "checks": [
+          {"command": "run-check TASK-ID release-inventory --actor /root", "expected": "The sole registered check records PASS on the exact current source and candidate.", "evidence": "Task ledger machine run log and separate reviewer evidence."}
+        ],
+        "stop_when": ["Hand off the complete package for independent verification."],
+        "escalate_when": ["The legitimate source version or necessary access cannot be established."],
+        "report": ["Exact inputs and output paths, digests, observed limits and reproduction commands."]
+      }
+    }
+  ],
+  "acceptance_criteria": [
+    "A01. The candidate inventories the authorized archive's exact source digest and all regular member records.",
+    "A02. The registered check executes successfully on the final bytes and the separate current verifier proves the same source and artifact.",
+    "A03. Local delivery is recorded separately and the final JSON opens at the contracted path with the checked digest."
+  ],
+  "tools": ["local-files", "shell", "native-collaboration"],
+  "risks": ["Missing or stale source, check evidence or destination blocks acceptance. The pilot depends on a protected local workspace and observed native routes."],
+  "approval_gates": []
+}

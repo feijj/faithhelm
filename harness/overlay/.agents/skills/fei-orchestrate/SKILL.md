@@ -1,0 +1,12 @@
+---
+name: fei-orchestrate
+description: Use when coordinating delegated work, durable task state, team messages, or an interrupted Fei run.
+---
+# Coordinate and deliver a Fei task
+
+1. The COS creates or reopens the task with the selected local or global Fei runtime. Fresh protocol 2 tasks freeze the newest listed Astra and Sol from the native Codex catalog. Verify the actual root selection against the task's Astra model before dispatch. Check scope, permissions, and package states. Open one shared task room for protocol 2. Read the runtime's `docs/COS_MODEL.md` and `docs/TEAM_ROOM.md`.
+2. Use `docs/WORK_PACKAGE_BRIEFS.md` to translate the Intent Map into cold-start briefs. Specify capabilities, actual skill discovery, working stance, authorization, frameworks, and evidence. Choose the smallest team that covers those checks and independent acceptance. Dispatch independent slices and synchronize the specific inputs that unlock dependent work.
+3. Use the current ledger dispatch plan to send the explicit Sol slug in an isolated native spawn. Record the real dispatch route, worker, runtime reference, and model evidence. Register the verified member after the root and child observations match the plan. Workers raise material questions with evidence, options, and impact. The COS answers with a decision and rationale or assigns a bounded evidence probe. Use `docs/TEAM_ROOM.md` to record the operative brief update, confirm worker readback, and propagate it to affected dependencies. Acknowledgement establishes receipt. Executed work establishes progress. User authorization governs scope changes.
+4. Open actual deliverables, work receipts, and logs against the current brief. Run one complete `collect` per package attempt. Preserve an incomplete registered manifest, record independent FAIL on the missing criterion, and use `retry` for a new attempt. Recover stale revisions through the ledger and gather new current evidence.
+5. Under fei-verification, send the original contract and current artifacts to a separate Sol verifier. Record actual commands, tool results, evidence, and verdict. Rerun invalidated checks against changed artifacts. The COS completes through the ledger and reports observed coverage and blockers.
+6. Consider work-backed reusable techniques under fei-reflect-correct. Publish within approved scope. External actions and ongoing automation retain their own user authorization and actual tool boundaries.

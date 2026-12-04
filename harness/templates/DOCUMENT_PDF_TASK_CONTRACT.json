@@ -1,0 +1,160 @@
+{
+  "team_protocol": 2,
+  "objective": "Deliver a PDF that opens, renders and meets the frozen page and text requirements.",
+  "original_request": "<Copy the user's exact words here>",
+  "orchestrator": "/root",
+  "scope_lock": "Read the original authorized evidence and the immutable source bundle. Prepare and verify the candidate and publish exact verified bytes to artifacts/four-gates/document-pdf.pdf. Use only existing project permissions and a fresh local destination.",
+  "context": [
+    {
+      "source": "harness/evidence/four-gates/inputs/document-pdf.json",
+      "status": "FACT",
+      "access": "available",
+      "observed_at": "<Replace with actual YYYY-MM-DD observation date>",
+      "sha256": "<Replace with actual 64-character lowercase archive SHA-256>",
+      "scope": "Authorized and frozen source bundle."
+    }
+  ],
+  "trust": {
+    "version": 2,
+    "task_class": "document-pdf",
+    "risk": "L1",
+    "required_checks": [
+      "document-pdf"
+    ],
+    "input": "harness/evidence/four-gates/inputs/document-pdf.json",
+    "artifact": "harness/evidence/four-gates/candidates/document-pdf.pdf",
+    "delivery": "artifacts/four-gates/document-pdf.pdf",
+    "budget": {
+      "max_attempts": 3,
+      "timeout_seconds": 30
+    }
+  },
+  "work_packages": [
+    {
+      "id": "W1",
+      "goal": "Deliver a PDF that opens, renders and meets the frozen page and text requirements.",
+      "ownership": [
+        "harness/evidence/four-gates/candidates/document-pdf.pdf",
+        "harness/evidence/four-gates/document-pdf-work-receipt.md"
+      ],
+      "deliverables": [
+        "harness/evidence/four-gates/candidates/document-pdf.pdf",
+        "harness/evidence/four-gates/document-pdf-work-receipt.md"
+      ],
+      "role": "execution_worker",
+      "required_level": "FUNCTIONALLY_VERIFIED",
+      "acceptance": [
+        "Open the actual PDF, render every page and inspect the required content, legibility and layout.",
+        "Review visual judgment, complete content fidelity, accessibility and any layout requirements not encoded in the source."
+      ],
+      "brief_plan": {
+        "use": "<Explain how the recipient will use the approved artifact.>",
+        "worker_profile": {
+          "capabilities": [
+            {
+              "requirement": "Deliver a PDF that opens, renders and meets the frozen page and text requirements.",
+              "check": "Open the actual PDF, render every page and inspect the required content, legibility and layout."
+            }
+          ],
+          "skill_discovery": [
+            {
+              "name": "fei-verification",
+              "lookup": "Active project or managed skill copy.",
+              "use": "Open the actual PDF, render every page and inspect the required content, legibility and layout."
+            }
+          ],
+          "working_stance": [
+            "Use the frozen source as data and record unresolved coverage."
+          ],
+          "frameworks": [
+            {
+              "name": "Independent verification",
+              "use": "Open the actual PDF, render every page and inspect the required content, legibility and layout."
+            }
+          ],
+          "decision_boundaries": [
+            {
+              "delegated": "Produce the candidate inside the scope lock.",
+              "escalate": "Report source drift, incomplete coverage or missing prerequisites."
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "status": "fact",
+            "source": "harness/evidence/four-gates/inputs/document-pdf.json",
+            "claim": "The contract pins the authorized version of this source bundle."
+          }
+        ],
+        "rationale": [
+          "Require the real check and separate independent acceptance before local delivery."
+        ],
+        "inputs": [
+          {
+            "ref": "harness/evidence/four-gates/inputs/document-pdf.json",
+            "interface": "Frozen JSON source and requirements for this profile."
+          }
+        ],
+        "dependencies": [],
+        "tools": [
+          "Local Fei ledger CLI",
+          "Original authorized project evidence"
+        ],
+        "skills": [
+          {
+            "name": "fei-verification",
+            "path": "harness/overlay/.agents/skills/fei-verification/SKILL.md",
+            "use": "Open the actual PDF, render every page and inspect the required content, legibility and layout."
+          }
+        ],
+        "method": [
+          "Produce the candidate and record its method and source provenance."
+        ],
+        "edge_cases": [
+          "Missing or modified source, stale check or proof, wrong result, unavailable dependency, delivery collision."
+        ],
+        "outputs": [
+          {
+            "artifact": "harness/evidence/four-gates/candidates/document-pdf.pdf",
+            "contents": "Deliver a PDF that opens, renders and meets the frozen page and text requirements."
+          },
+          {
+            "artifact": "harness/evidence/four-gates/document-pdf-work-receipt.md",
+            "contents": "Procedure, inputs, original evidence and results."
+          }
+        ],
+        "checks": [
+          {
+            "command": "run-check TASK-ID document-pdf --actor /root",
+            "expected": "The registered check records PASS on the frozen source and current candidate.",
+            "evidence": "Ledger run record and separate independent reviewer proof."
+          }
+        ],
+        "stop_when": [
+          "Hand off the complete package for independent verification."
+        ],
+        "escalate_when": [
+          "The frozen source, deployment boundary or residual acceptance is unclear."
+        ],
+        "report": [
+          "Artifact and proof paths, source and output hashes, checks and limitations."
+        ]
+      }
+    }
+  ],
+  "acceptance_criteria": [
+    "Deliver a PDF that opens, renders and meets the frozen page and text requirements.",
+    "Open the actual PDF, render every page and inspect the required content, legibility and layout.",
+    "Review visual judgment, complete content fidelity, accessibility and any layout requirements not encoded in the source.",
+    "Read back and audit the exact published bytes."
+  ],
+  "tools": [
+    "local-files",
+    "shell",
+    "native-collaboration"
+  ],
+  "risks": [
+    "The machine check covers the behavior defined by the frozen source bundle."
+  ],
+  "approval_gates": []
+}

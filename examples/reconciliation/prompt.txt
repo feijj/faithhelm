@@ -1,0 +1,3 @@
+Reconcile the synthetic receipts by region in USD. Use the frozen source bundle and write a new candidate in its JSON schema. Keep the original CSV and the frozen bundle intact.
+
+Return the candidate path, checker command and observed output. Route any change to scope, grouping or units through the COS. A separate reviewer will reopen the CSV and recompute the result.
