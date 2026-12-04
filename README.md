@@ -42,10 +42,20 @@ Open a fresh agent session from the target project root. Run the [reconciliation
 
 Codex, Grok Build, Antigravity and Claude Code can run the same [four portable checks](docs/PORTABLE_CHECKS.md) for bounded SQLite queries, exact decimal reconciliation, facts in embedded source records, and PDF page requirements. Claude Code’s dedicated runtime has its own ledger and exact prompt recording. Codex also has a machine-qualified release inventory profile.
 
+## Model selection
+
+Give the COS a model suited to reasoning across the whole task. The COS interprets intent, resolves tradeoffs, and decides when the evidence supports delivery. Workers investigate, implement, and test against bounded briefs. A distinct verifier who did not produce the artifact can use the same model family as the workers.
+
+Both native workflows keep the recorded model IDs for the life of the task, including retries.
+
+- **Codex native.** Start a fresh COS session on the newest Astra release listed in the active Codex catalog. At task creation the ledger records the newest listed Astra and Sol IDs. Confirm the running COS matches the task's Astra ID, then use the dispatch plan to explicitly select the recorded Sol ID for each teammate. Check and record the actual root and child selections from the native run metadata. [Codex model and routing guide](harness/docs/COS_MODEL.md)
+- **Claude Code dedicated runtime.** At the project root, launch the COS with `claude --model opus` or select Opus with `/model`. Use Sonnet for investigators, workers, and verifiers. Resolve both aliases to concrete model IDs from the COS session and a separate Sonnet probe, then record that pair for the task. Dispatch with the recorded Sonnet ID and check the actual model and session ID in the Claude transcript or stream. [Claude Code model and routing guide](harness/ports/claude-code/fei-harness/docs/COS_MODEL.md)
+- **Grok Build, Google Antigravity, and portable Claude Code.** The portable installer adds project rules and local tools. Model selection and enforcement are up to the client. Choose models manually for each role where controls exist, using separate sessions when needed and available. Model routing requires separate client evidence even when installation and local checks pass. Record the selected models, observed model and session IDs, and dispatch route in the task record. Mark unavailable observations as unknown. Report independent review as pending if a distinct reviewer is unavailable. [Portable workflow](docs/PORTABLE_WORKFLOW.md)
+
 ## Paste into your coding agent
 
 ```text
-Install FaithHelm for this project from https://github.com/feijj/faithhelm. Clone it into a separate directory, read its README and follow the setup for this client. Preview available installer changes. Keep the installation project-local and preserve existing project files and global settings. If a conflict blocks installation, report the exact path. After installation, run the documented positive and negative checks. For a real deliverable, act as chief of staff within the user's authorized scope, record the exact outgoing prompts, assign bounded work when actual teammates are available, and arrange independent verification of the delivered artifact. Report which checks actually ran, the evidence paths, and any independent review still pending.
+Install FaithHelm for this project from https://github.com/feijj/faithhelm. Clone it into a separate directory, read its README and follow the setup for this client. Preview available installer changes. Keep the installation project-local and preserve existing project files and global settings. If a conflict blocks installation, report the exact path. During setup, follow Model selection and explain your model choices and which separate-role controls this client provides. After installation, run the documented positive and negative checks. For a real deliverable, act as chief of staff within the user's authorized scope, record the exact outgoing prompts, assign bounded work when actual teammates are available, and arrange independent verification of the delivered artifact. On first dispatch, report the actual route and observed model and session IDs, and mark unavailable observations as unknown. Report which checks actually ran, the evidence paths, and any independent review still pending.
 ```
 
 ## License
