@@ -1,11 +1,11 @@
 ---
 name: fei-evals
-description: Use to evaluate a new or changed Fei skill, prompt, role, route, verification workflow, or other harness behavior.
+description: Compare Fei prompt, skill or routing changes on representative tasks, including a control and a known failure. Skip routine product tests.
 ---
-# Evaluate with observed behavior and artifacts
+# Evaluate observable behavior
 
-1. Define observable criteria before running. Include the historical failure, a relevant adversarial case, and a simple unaffected control. Use repeatable mechanical tests for schema, state, and evidence validity. For changes to briefing or dialogue, use the original user intent, actual brief versions, operative decisions, and observed worker behavior as evidence.
-2. The COS delegates to Sol workers using the task's native dispatch plans. Use isolated native chats to run organic user tasks. Hold the fixture, prompt, resolved model pair, effort, tools, permissions, and acceptance constant when comparing variants. Preserve observed model selections, versions, run IDs, sample count, commands, operator intervention, and available costs.
-3. Give candidates the task and normal project context. Keep evaluation criteria and other variants out of their input. Give the independent judge anonymized, shuffled outputs and one rubric. Grade tool trajectories and actual artifacts and avoid private-reasoning or self-report cues.
-4. Rerun related historic failures and unaffected controls after material changes. Record PASS, FAIL, INCONCLUSIVE, or NOT_RUN per observed criterion, with receipt and coverage. Distinguish direct tests, a forward native trial, and a paired blinded comparison.
-5. Follow `docs/SKILL_LIFECYCLE.md` before promotion. A single successful forward run covers its own fixture. Claims about reliability, relative improvement, or broader release require matching evidence and authorization.
+Set acceptance criteria before the run. Include a prior failure, an adverse case and an unaffected control. Hold inputs, effort, tools and permissions fixed where possible. Capture versions, actual outputs, user interventions, failures, timing and available token counts. State missing observations and confounders.
+
+Distinguish structural checks, routing simulations and actual task execution. For full team trials use the native dispatch plan and keep grading criteria out of candidate prompts. Give independent reviewers shuffled, anonymized artifacts and one rubric. Check outcomes against originals, including permission boundaries. Separate failures from inconclusive or unrun cases.
+
+Use `docs/SKILL_LIFECYCLE.md` before promotion. Limit conclusions to what the sample supports.

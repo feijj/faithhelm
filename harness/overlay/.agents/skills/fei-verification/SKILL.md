@@ -1,34 +1,16 @@
 ---
 name: fei-verification
-description: Use when accepting an artifact, checking runtime behavior, verifying claims, reproducing a failure, or creating a project-specific verification workflow.
+description: Design a nontrivial acceptance test or independently verify a collected FaithHelm package. Routine checks remain part of the task.
 ---
-# Verify the actual result
+# Check the result that matters
 
-Translate each original acceptance criterion into a check with an explicit failure condition. The COS gives the frozen contract, current brief, and collected artifact versions to a separate Sol verifier who did not implement the package. The verifier runs the checks and returns original evidence. The COS verifies provenance, brief and artifact versions, and coverage before recording the verdict.
+Select a check that could disprove the requested outcome. Test the current artifact and explain untested boundaries.
 
-## Software
+- Software — drive the affected entry point, observe the resulting state and exercise the relevant failure case. Use isolated resources and clean up only authorized test data.
+- Research — trace consequential claims to dated originals and flag conflicting evidence.
+- Calculations — independently recompute key values with units, rounding and source coverage.
+- Documents — inspect the delivered format, required content and material layout.
 
-Prefer the project's existing verification tools. When a project lacks a real drive, build a minimal local verification workflow and exercise a complete path.
+For a full FaithHelm run, the COS gives the frozen contract, operative brief and collected versions to an independent Sol verifier. Preserve inputs, versions, commands, actual results and evidence paths in the verification receipt. Maintain the feature map where required. Recheck invalidated evidence. Only a distinct reviewer may claim independent acceptance.
 
-1. **Launch** the actual entry point with its recorded version, inputs, dependencies, and isolated resources.
-2. **Doctor** by checking usable readiness, tool access, authentication, and test data. Retain precise failing output if setup blocks the drive.
-3. **Drive** the real user operation and check resulting state and side effects. Cover a relevant failure path and triggered regressions.
-4. **Evidence** includes exact commands, exit statuses, expected and actual observations, and stable paths for original output.
-5. **Cleanup** only the authorized resources created in this run. Verify evidence survives cleanup.
-
-Maintain the entry point, procedure, owner, and evidence in `templates/FEATURE_MAP.md` from the selected runtime. Update affected rows using current source and actual runs.
-
-## Other outputs
-
-- Research uses dated primary sources and records conflicts and missing coverage.
-- Calculations use an independent method or input slice, with units, inputs, rounding, and results.
-- Documents are opened or rendered as delivered. Check the requested format, key content, and specified visuals.
-
-| Evidence level | Required observation |
-| --- | --- |
-| STRUCTURAL_ONLY | Reproducible file, schema, format, or integrity check |
-| FUNCTIONALLY_VERIFIED | Real execution or independent recomputation with input and output |
-| SOURCE_VERIFIED | Key claims checked at versioned original sources |
-| INCONCLUSIVE | The needed input, tool, access, source, or evidence is unavailable |
-
-Record the actual level, verdict, and limits in `templates/VERIFICATION_RECEIPT.md`. Some tasks require both functional and source evidence. Self-report and hashes are complementary to observed proof.
+Use the runtime's evidence levels. STRUCTURAL_ONLY covers format and integrity. FUNCTIONALLY_VERIFIED requires execution or independent recomputation. SOURCE_VERIFIED requires checked originals. Use INCONCLUSIVE for missing access or evidence. Record every required level and any limits.

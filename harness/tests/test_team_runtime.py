@@ -353,6 +353,43 @@ class TeamRuntimeTests(unittest.TestCase):
         artifact.write_text("42")
         self.assertEqual("COMPLETED", self.ledger.complete(self.id)["state"])
 
+    def test_review_retry_can_return_to_original_thread_with_current_route(self):
+        self.start()
+        owner = "/root/sol"
+        native_id = "native-sol"
+        receipt = self.receipt(owner, native_id)
+        _, first = self.register_route(receipt)
+        self.ledger.delegate(self.id, "W1", owner, native_id, actor="/root",
+                             routing_id=first["routing_id"])
+        artifact = self.root / "first.json"
+        artifact.write_text("41")
+        self.ledger.collect(self.id, "W1", artifact)
+        evidence = self.root / "review.log"
+        evidence.write_text("Expected 42, found 41.")
+        _, verifier = self.register_route(self.receipt("/root/check", "native-check", kind="verifier"),
+                                          kind="verifier")
+        self.ledger.review(self.id, "W1", "/root/check", "FAIL", evidence, "FUNCTIONALLY_VERIFIED",
+                           actor="/root", routing_id=verifier["routing_id"])
+        retried = self.ledger.retry(self.id, "W1")
+        package = retried["work_packages"][0]
+        self.assertIsNone(package["worker"])
+        self.assertFalse(package["artifacts"])
+        history = [e["details"] for e in retried["events"] if e["action"] == "DELEGATED"]
+        self.assertEqual((history[-1]["worker"], history[-1]["ref"]), (owner, native_id))
+        with self.assertRaisesRegex(GateError, "attempt"):
+            self.ledger.delegate(self.id, "W1", owner, native_id, actor="/root",
+                                 routing_id=first["routing_id"])
+        # Reuse the original identity and spawn evidence. No new thread is created.
+        plan = self.ledger.dispatch_plan(self.id, "W1", "/root")
+        self.assertEqual(plan["attempt"], 2)
+        _, current = self.register_route(dict(receipt, plan_id=plan["plan_id"]))
+        self.assertEqual(current["status"], "VERIFIED")
+        self.assertNotEqual(current["routing_id"], first["routing_id"])
+        assigned = self.ledger.delegate(self.id, "W1", owner, native_id, actor="/root",
+                                        routing_id=current["routing_id"])["work_packages"][0]
+        self.assertEqual((assigned["worker"], assigned["handoff_ref"], assigned["attempt"]),
+                         (owner, native_id, 2))
+
     def test_dispatch_waits_for_current_dependency_and_rejects_dependency_cycles(self):
         spec = copy.deepcopy(CONTRACT)
         second = copy.deepcopy(spec["work_packages"][0])

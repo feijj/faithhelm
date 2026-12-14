@@ -1,8 +1,10 @@
 ---
 name: fei-orchestrate
-description: Use when coordinating delegated work, durable task state, team messages, or an interrupted Fei run.
+description: Coordinate a full FaithHelm team using its native ledger, dispatch and task room. For an existing run, recover its actual state first.
 ---
 # Coordinate and deliver a Fei task
+
+Keep the same owner through corrections. Send the failed criterion, actual evidence, current artifact and requested delta to the original reachable agent. Keep verification independent. If the original is unavailable, unsuitable or lacks authority, record the reason, prevent concurrent edits and transfer the latest state to one successor. A name alone does not establish identity. See the corrections and continuity section of `docs/OPERATING_MODEL.md` for the distinction between follow-up, retry and handoff.
 
 1. The COS creates or reopens the task with the selected local or global Fei runtime. Fresh protocol 2 tasks freeze the newest listed Astra and Sol from the native Codex catalog. Verify the actual root selection against the task's Astra model before dispatch. Check scope, permissions, and package states. Open one shared task room for protocol 2. Read the runtime's `docs/COS_MODEL.md` and `docs/TEAM_ROOM.md`.
 2. Use `docs/WORK_PACKAGE_BRIEFS.md` to translate the Intent Map into cold-start briefs. Specify capabilities, actual skill discovery, working stance, authorization, frameworks, and evidence. Choose the smallest team that covers those checks and independent acceptance. Dispatch independent slices and synchronize the specific inputs that unlock dependent work.

@@ -45,8 +45,11 @@ RUNTIME_README = """# FaithHelm Codex runtime
 
 ## Use the installed runtime in a project
 
-Start a Codex chat in the target project and give it the goal. Read the [operating model](docs/OPERATING_MODEL.md)
-and use the [task contract](templates/TASK_CONTRACT.json) to record the user's words, authorized scope, work
+Start with the goal and check the result directly for ordinary work. The following commands apply to
+full runs selected by the effective instructions. For corrections, return to the original owner when
+available. See [corrections and continuity](docs/OPERATING_MODEL.md#corrections-and-continuity).
+
+For a full run, use the [task contract](templates/TASK_CONTRACT.json) to record the user's words, authorized scope, work
 packages, and independent acceptance. The COS leads the team under the [model and role policy](docs/COS_MODEL.md).
 
 ```sh

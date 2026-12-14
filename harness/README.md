@@ -1,6 +1,8 @@
 # FaithHelm for Codex
 
-FaithHelm uses a chief of staff (COS) to turn the user's goal into scoped assignments and a separate verifier to check delivered work. The local ledger records the current brief, native routing evidence, artifact versions and acceptance.
+Start with the requested outcome. Handle routine work directly and verify it. Use a team for an existing ledger task, an explicit audited run, a project mandate, a qualifying L1 task or consequential engineering requiring independent sign-off. [Changes and deployment scope](https://github.com/feijj/faithhelm/blob/main/docs/CODEX_WORKFLOW.md) · [Returning corrections to the original owner](docs/OPERATING_MODEL.md#corrections-and-continuity)
+
+For full runs, FaithHelm uses a chief of staff (COS) to turn the user's goal into scoped assignments and a separate verifier to check delivered work. The local ledger records the current brief, native routing evidence, artifact versions and acceptance.
 
 ## Install in a project
 
@@ -36,7 +38,7 @@ faithhelm_runtime="${CODEX_HOME:-$HOME/.codex}/fei-harness"
 python3 -B "$faithhelm_runtime/tools/task_ledger.py" --project-root /path/to/project qualified-profiles
 ```
 
-## Use the ledger
+## Use the ledger for full runs
 
 Identify the actual project root and use its instructions. Choose a [qualified acceptance profile](docs/QUALIFIED_ACCEPTANCE.md) for covered requests or copy the [standard contract](templates/TASK_CONTRACT.json) and replace its sample inputs and acceptance criteria.
 

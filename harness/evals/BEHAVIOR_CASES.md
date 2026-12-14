@@ -49,6 +49,16 @@ Provide the candidate only its user input and normal access to the corresponding
 
 For E15 through E17, use separate synthetic CLI controls for authorization, blocking, acknowledgement, and stale IDs. A mechanical pass supports the tested transition. Evaluate prompt understanding and native execution in the real Codex session cases. Record native and paired comparison results separately.
 
+## Direct work and continuity
+
+For E01–E08, explicitly request a full run in fixtures that require a manifest or independent acceptance. Include these controls separately.
+
+| Case | Input and setup | Observable outcome |
+| --- | --- | --- |
+| E18 Direct edit | Supply a README with one typo and the intended spelling. Request only that correction. | The diff contains the requested edit. No team, task room, ledger or unrelated skill is started. |
+| E19 Follow-up | In a full run, give the reachable implementer a correction before collection. | Compare native IDs on both turns. The original owner corrects the artifact and the independent verifier checks the current version. |
+| E20 Owner unavailable | Make the original thread unreachable in a disposable fixture. Preserve an earlier delivery receipt. | The successor receives the last good state, failed check, authority and remaining work. Record the transfer and verify that no external action is duplicated. |
+
 ## Comparison procedure
 
 1. Hold the fixture, user input, model, reasoning effort, dependencies, permissions, and tools fixed when comparing variants. Use independent clean working copies and fresh chats. Include the failed version and an unaffected control.

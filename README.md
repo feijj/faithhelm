@@ -2,7 +2,9 @@
 
 **A chief of staff for verifiable AI teams.**
 
-FaithHelm gives a lead AI agent the job of chief of staff (COS). The COS turns a request into bounded work, sends exact written briefs, and checks the evidence before delivery. You can see what each teammate was asked to do, which artifact was checked, and what the review still needs to establish.
+**Codex now works directly by default.** Fixing a typo needs a diff check. An audited release needs an independent reviewer. When a review finds a defect, send the evidence back to the original owner where possible. [What changed, when to use a team, and how to upgrade](docs/CODEX_WORKFLOW.md).
+
+For a full run, FaithHelm gives a lead AI agent the job of chief of staff (COS). The COS turns a request into bounded work, sends exact written briefs, and checks the evidence before delivery. You can see what each teammate was asked to do, which artifact was checked, and what the review still needs to establish.
 
 ## How FaithHelm started
 
@@ -26,7 +28,7 @@ faithhelm_target=/absolute/path/to/your-project
 
 | Client | Workflow and installation |
 | --- | --- |
-| Codex | Native ledger, model and agent routing receipts, exact prompt journal, independent review gate and qualified delivery. [Project-local setup](harness/README.md) · [Optional user-level setup](harness/README.md#optional-user-level-codex-install) |
+| Codex | Direct work with proportionate checks. Full runs add a native ledger, model and agent routing receipts, exact prompt journal, independent review gate and qualified delivery. [Project-local setup](harness/README.md) · [Optional user-level setup](harness/README.md#optional-user-level-codex-install) |
 | Claude Code | Use the [Claude-specific runtime](harness/ports/claude-code/README.md) for Claude orchestration or the portable workflow below. Choose one workflow for each task. |
 | Grok Build | Portable workflow with project rules for both Agents Window and Terminal UI. [Grok Build setup](docs/CLIENT_SETUP.md#grok-build) |
 | Google Antigravity | Portable workflow with a workspace rule. [Antigravity setup](docs/CLIENT_SETUP.md#google-antigravity) |
@@ -42,7 +44,7 @@ Open a fresh agent session from the target project root. Run the [reconciliation
 
 Codex, Grok Build, Antigravity and Claude Code can run the same [four portable checks](docs/PORTABLE_CHECKS.md) for bounded SQLite queries, exact decimal reconciliation, facts in embedded source records, and PDF page requirements. Claude Code’s dedicated runtime has its own ledger and exact prompt recording. Codex also has a machine-qualified release inventory profile.
 
-## Model selection
+## Model selection for team runs
 
 Give the COS a model suited to reasoning across the whole task. The COS interprets intent, resolves tradeoffs, and decides when the evidence supports delivery. Workers investigate, implement, and test against bounded briefs. A distinct verifier who did not produce the artifact can use the same model family as the workers.
 
@@ -55,7 +57,7 @@ Both native workflows keep the recorded model IDs for the life of the task, incl
 ## Paste into your coding agent
 
 ```text
-Install FaithHelm for this project from https://github.com/feijj/faithhelm. Clone it into a separate directory, read its README and follow the setup for this client. Preview available installer changes. Keep the installation project-local and preserve existing project files and global settings. If a conflict blocks installation, report the exact path. During setup, follow Model selection and explain your model choices and which separate-role controls this client provides. After installation, run the documented positive and negative checks. For a real deliverable, act as chief of staff within the user's authorized scope, record the exact outgoing prompts, assign bounded work when actual teammates are available, and arrange independent verification of the delivered artifact. On first dispatch, report the actual route and observed model and session IDs, and mark unavailable observations as unknown. Report which checks actually ran, the evidence paths, and any independent review still pending.
+Install FaithHelm for this project from https://github.com/feijj/faithhelm. Clone it into a separate directory, read its README and follow the setup for this client. Preview available installer changes. Keep the installation project-local and preserve existing project files and global settings. If a conflict blocks installation, report the exact path. During setup, follow Model selection and explain your model choices and which separate-role controls this client provides. After installation, run the documented positive and negative checks. For routine Codex work, complete the request directly and verify the result. For a full team run, act as chief of staff within the user's authorized scope, record the exact outgoing prompts, assign bounded work when actual teammates are available, and arrange independent verification of the delivered artifact. On first dispatch, report the actual route and observed model and session IDs, and mark unavailable observations as unknown. Report which checks actually ran, the evidence paths, and any independent review still pending.
 ```
 
 ## License

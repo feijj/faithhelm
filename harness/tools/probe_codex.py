@@ -79,7 +79,10 @@ def main():
         return process.returncode
     encoded = json.dumps(json.loads(process.stdout), ensure_ascii=False)
     instructions = "docs/OPERATING_MODEL.md" in encoded
-    selection_policy = "Only the COS may select an optional Superpowers method" in encoded
+    selection_policy = any(rule in encoded for rule in (
+        "Only the COS may select an optional Superpowers method",
+        "Superpowers methods require COS selection for a specific package.",
+    ))
     bootstrap = "You have superpowers" in encoded or "<EXTREMELY_IMPORTANT>" in encoded
     catalog = skill_catalog(project)
     references = {

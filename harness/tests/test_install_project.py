@@ -37,6 +37,12 @@ class ProjectInstallTests(unittest.TestCase):
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text(f"template for {relative}\n", encoding="utf-8")
 
+    def test_project_and_global_routing_policy_agree(self):
+        source = Path(__file__).resolve().parents[1]
+        project = (source / "overlay/AGENTS.md").read_text(encoding="utf-8")
+        user = (source / "GLOBAL_AGENTS.md").read_text(encoding="utf-8")
+        self.assertEqual(project.split("## Fei Codex Harness\n\n", 1)[1], user.split("\n\n", 1)[1])
+
     def install(self, apply=False):
         stdout, stderr = StringIO(), StringIO()
         with redirect_stdout(stdout), redirect_stderr(stderr):
