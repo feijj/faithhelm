@@ -10,6 +10,7 @@ from local_files import json_bytes, local_path, write_new
 
 SOURCE = Path(__file__).resolve().parents[1]
 RULES = {
+    "checks": {},
     "grok-build": {
         ".cursor/rules/faithhelm.mdc": b"---\nalwaysApply: true\n---\n\n",
         ".grok/rules/faithhelm.md": b"",
@@ -25,7 +26,7 @@ FILES = {
     ".faithhelm/LICENSE": "LICENSE",
 }
 CHECKER_FILES = ("qualified_numeric.py", "qualified_editorial.py", "qualified_checks.py", "trust_checks.py")
-EXAMPLE_FILES = ("receipts.csv", "source.json", "correct.json", "incorrect.json", "prompt.txt", "contract.md", "README.md")
+EXAMPLE_FILES = ("receipts.csv", "source.json", "correct.json", "incorrect.json", "README.md")
 
 
 def install(project: Path, client: str, apply: bool) -> None:
@@ -38,7 +39,7 @@ def install(project: Path, client: str, apply: bool) -> None:
         raise ValueError("choose a project directory separate from the FaithHelm checkout")
 
     files = {path: (SOURCE / origin).read_bytes() for path, origin in FILES.items()}
-    files[".faithhelm/.gitignore"] = b"/tasks/\n/__pycache__/\n"
+    files[".faithhelm/.gitignore"] = b"/__pycache__/\n"
     checkers = {name: (SOURCE / "harness/tools" / name).read_bytes() for name in CHECKER_FILES}
     files.update({f".faithhelm/{name}": data for name, data in checkers.items()})
     files[".faithhelm/CHECKERS.json"] = json_bytes({name: sha256(data).hexdigest() for name, data in checkers.items()})

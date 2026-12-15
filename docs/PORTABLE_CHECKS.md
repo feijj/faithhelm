@@ -1,16 +1,16 @@
 # Portable evidence checks
 
-The portable CLI uses the same isolated runner and validator source as FaithHelm’s Codex registered checks. The local operator supplies a frozen source bundle and a candidate file, both inside the project. The checker runs on bounded byte snapshots. `.faithhelm/CHECKERS.json` records the installed implementation digests. Keep the expected source digest separately in the task contract. Preserve an output receipt, its exit status, and the exact command used.
+The local operator supplies a frozen source bundle and a candidate file, both inside the project. The checker runs on bounded byte snapshots. `.faithhelm/CHECKERS.json` records the installed implementation digests. Keep the expected source digest separately in your project notes. Preserve an output receipt, its exit status, and the exact command used.
 
 ```sh
 python3 -B .faithhelm/faithhelm.py check --help
 ```
 
-`check` exits 0 for a PASS and 1 for a rejection or a check that cannot complete. Read the JSON verdict and reason. `--source-sha256` pins the input. `--candidate-sha256` binds a rerun to the prior exact candidate, and `--checker-sha256` can bind a check to the validator frozen in a prior receipt. Successful receipts include the actual hashes and the check metrics. The example in `.faithhelm/examples/reconciliation/README.md` uses these flags in a task handoff.
+`check` exits 0 for a PASS and 1 for a rejection or a check that cannot complete. Read the JSON verdict and reason. `--source-sha256` pins the input. `--candidate-sha256` binds a rerun to the prior exact candidate, and `--checker-sha256` can bind a check to the validator frozen in a prior receipt. Successful receipts include the actual hashes and the check metrics. The example in `.faithhelm/examples/reconciliation/README.md` uses these flags for a reproducible check.
 
 ## Profile input formats
 
-Use UTF-8 JSON for source bundles with `schema_version` set to `1`. Keep original evidence in the project and record its digest as provenance. Embedded data, fixed fixtures and text anchors have to be selected against the contract before the worker produces the candidate.
+Use UTF-8 JSON for source bundles with `schema_version` set to `1`. Keep original evidence in the project and record its digest as provenance. Embedded data, fixed fixtures and text anchors have to be selected against the contract before looking at the candidate.
 
 | Profile | Source bundle and candidate | What the check covers |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ Use UTF-8 JSON for source bundles with `schema_version` set to `1`. Keep origina
 
 For `code-sql` and `data-reconciliation`, `provenance` is a list of objects with `ref`, `sha256`, and `selection`. For `document-pdf`, install system Poppler with `pdfinfo`, `pdftotext` and `pdftoppm` in the same supported location. The validator searches `/opt/homebrew/bin`, `/usr/local/bin` and `/usr/bin`. The other three validators use the Python standard library, including its SQLite module for `code-sql`.
 
-Independent review covers what the source selection leaves open. Review a SQL query against the target dialect and representative cases. Recompute reconciliation from the originals. Reopen research sources and judge whether each claim means what its citation establishes. Visually inspect the rendered PDF for readability and layout. The portable checker supplies reproducible evidence for the corresponding criterion. A separate reviewer and the COS still need to make and record the acceptance decision.
+Independent review covers what the source selection leaves open. Review a SQL query against the target dialect and representative cases. Recompute reconciliation from the originals. Reopen research sources and judge whether each claim means what its citation establishes. Visually inspect the rendered PDF for readability and layout. The portable checker supplies reproducible evidence for the corresponding criterion. Explain remaining uncertainties and seek independent review when the consequences warrant it.

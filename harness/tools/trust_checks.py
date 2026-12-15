@@ -354,4 +354,4 @@ def _publish_verified(root, source, destination, expected_artifact, *, create_pa
 if __name__ == "__main__":
     if sys.argv[1:] == [WORKER_MODE]:
         sys.exit(_worker())
-    sys.exit("Use task_ledger.py run-check to invoke the registered release-inventory check.")
+    sys.exit("Use the release inventory library from a trusted local check.")

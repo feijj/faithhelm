@@ -70,8 +70,31 @@ class PortableTest(unittest.TestCase):
     def write_json(self, name, value):
         (self.project / name).write_text(json.dumps(value), encoding="utf-8")
 
+    def test_checks_only_leaves_client_configuration_untouched(self):
+        originals = {"AGENTS.md": b"project goals\n", "CLAUDE.md": b"project constraints\n"}
+        for name, content in originals.items():
+            (self.project / name).write_bytes(content)
+        self.install("checks")
+        self.assertEqual(set(p.name for p in self.project.iterdir()), {*originals, ".faithhelm"})
+        for name, content in originals.items():
+            self.assertEqual((self.project / name).read_bytes(), content)
+        self.assertIn(b"check", self.run_python(CLI, "--help").stdout)
+        self.run_python(CLI, "prepare-prompt", status=2)
+        self.assertFalse((self.project / ".faithhelm/tasks").exists())
+
+    def test_claude_rule_preserves_native_collaboration(self):
+        self.install("claude-code")
+        paths = {p.relative_to(self.project).as_posix() for p in self.project.rglob("*")
+                 if p.is_file() and ".faithhelm" not in p.parts}
+        self.assertEqual(paths, {".claude/rules/faithhelm.md"})
+        rule = (self.project / ".claude/rules/faithhelm.md").read_text()
+        self.assertIn("Trusted Engineering", rule)
+        self.assertIn("independent review", rule)
+        self.assertNotRegex(rule, r"(?i)\bCOS\b|task_ledger|room_prompt|fei-orchestrate|dispatch|model_policy")
+
     def test_all_client_adapters_preview_install_replay_and_relocate(self):
         variants = {
+            "checks": {},
             "grok-build": {".cursor/rules/faithhelm.mdc": b"---\nalwaysApply: true\n---\n",
                            ".grok/rules/faithhelm.md": b"# FaithHelm\n"},
             "antigravity": {".agents/rules/faithhelm.md": b"---\ntrigger: always_on\n---\n"},
@@ -123,46 +146,6 @@ class PortableTest(unittest.TestCase):
             self.assertEqual(list(Path(outside).iterdir()), [])
         self.assertFalse((self.project / ".cursor").exists())
         self.assertFalse((self.project / ".faithhelm").exists())
-
-    def test_exact_prompt_journal_retries_and_view_recovery(self):
-        self.install()
-        body = "  Vérifier ☁\r\n```sh\r\ncat receipt\r\n```\r\n\r\n".encode()
-        original = self.project / "assign.txt"
-        original.write_bytes(body)
-        args = ("--task", "task-01", "--id", "assign-w1")
-        prepare = (*args, "--to", "worker", "--file", original.name)
-        room = self.project / ".faithhelm/tasks/task-01/TEAM_CHAT.md"
-        self.run_python(CLI, "prepare-prompt", *prepare)
-        self.assertIn(body, room.read_bytes())
-        self.assertIn(b"prepared", room.read_bytes())
-        record = room.parent / "prompts/assign-w1.prompt.json"
-        saved = record.read_bytes()
-        self.run_python(CLI, "prepare-prompt", *prepare)
-        self.assertEqual(record.read_bytes(), saved)
-        original.write_bytes(b"changed")
-        self.assertIn(b"conflicting record", self.run_python(CLI, "prepare-prompt", *prepare, status=1).stderr)
-        self.assertEqual(self.run_python(CLI, "prompt-payload", *args).stdout, body)
-        outcome = (*args, "--state", "unknown", "--observation", "Synthetic CLI test fixture")
-        self.run_python(CLI, "record-outcome", *outcome)
-        self.run_python(CLI, "record-outcome", *outcome)
-        self.assertIn(b"conflicting record", self.run_python(CLI, "record-outcome", *outcome[:-1],
-                                                             "Changed observation", status=1).stderr)
-        previous = room.read_bytes()
-        self.assertIn(b"Synthetic CLI test fixture", previous)
-        room.unlink()
-        self.assertEqual(self.run_python(CLI, "room", "--task", "task-01").stdout, previous)
-        self.assertEqual(room.read_bytes(), previous)
-
-    def test_prompt_room_preserves_an_unrelated_existing_view(self):
-        self.install()
-        room = self.project / ".faithhelm/tasks/task-01/TEAM_CHAT.md"
-        room.parent.mkdir(parents=True)
-        room.write_bytes(b"# User file\n")
-        failure = self.run_python(CLI, "prepare-prompt", "--task", "task-01", "--id", "assign-w1",
-                                  "--to", "worker", "--file", EXAMPLE / "prompt.txt", status=1)
-        self.assertIn(b"room view conflicts", failure.stderr)
-        self.assertEqual(room.read_bytes(), b"# User file\n")
-        self.assertFalse((room.parent / "prompts").exists())
 
     def test_check_is_bound_to_input_candidate_and_implementation(self):
         self.install("claude-code")

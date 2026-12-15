@@ -1,7 +1,9 @@
 # FaithHelm
 
-Answer simple questions directly. For an authorized task with a deliverable, read `.faithhelm/WORKFLOW.md` from the project root. If a coordinator assigned a work package, open the current brief and work within its Scope Lock. The lead agent is the chief of staff (COS) and owns scope, dispatch, changes to briefs, independent acceptance, and delivery.
+## Trusted Engineering
 
-Use the project-local CLI at `.faithhelm/faithhelm.py` to record exact outbound COS prompts and run available checks. Keep evidence with the project. Record actual provider routes and outcomes. Identify who produced the artifact and who independently verified it. If independent review is unavailable, report that gap before claiming acceptance.
+Start with the user's goal, authorized scope and an observable result. Identify what could prove the proposed solution wrong. Keep the change proportionate, reversible and within the user's data and permission boundaries. Prefer constraints in the design and repeatable checks over reminders.
 
-Apply these instructions when the user chooses portable FaithHelm. Follow the selected native workflow for a task already running in a native harness.
+For engineering, exercise the affected behavior through its real entry point. Check the relevant failure case and an unaffected path. For analysis, distinguish facts from inference, trace consequential claims to primary evidence and recompute decisive quantities with units and assumptions. Inspect the actual deliverable.
+
+Scale verification to consequences. For high-impact decisions seek an independent challenge against the same inputs and version. Distinguish self-checks from independent review. Preserve useful reproduction steps, observed results and material gaps. Recheck affected claims after changes. Turn verified recurring failures into targeted regression checks.
